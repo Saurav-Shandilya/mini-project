@@ -67,25 +67,25 @@ export const FraudWatchRules = () => {
   };
 
   return (
-    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+    <div className="animate-fade-in page-section">
+      <div className="page-header-row">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
+          <h1 className="page-title">
             Fraud-Watch Rules & Weights
           </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '4px' }}>
+          <p className="page-subtitle">
             Tune the risk scoring heuristics, policy limits, and anomaly weights.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div className="page-actions-full" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
           <Button variant="secondary" onClick={handleReset}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
               <RotateCcw size={16} />
               <span>Reset Defaults</span>
             </div>
           </Button>
           <Button onClick={handleSave}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
               <Save size={16} />
               <span>Save Rules</span>
             </div>
@@ -110,7 +110,7 @@ export const FraudWatchRules = () => {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+      <div className="two-col-grid">
         {/* Limits & Thresholds Card */}
         <Card title="Threshold Limits" subtitle="Hard and warning caps for single and velocity events">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
@@ -195,9 +195,9 @@ export const FraudWatchRules = () => {
               { key: 'highRiskCategory', label: 'High-Risk Merchant Category', desc: 'Added for Crypto, International Wires, Gambling, etc.' }
             ].map((weight) => (
               <div key={weight.key}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px', marginBottom: '4px' }}>
                   <label style={{ fontSize: '0.85rem', fontWeight: 600 }}>{weight.label}</label>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--accent-primary)', fontWeight: 700 }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--accent-primary)', fontWeight: 700, whiteSpace: 'nowrap' }}>
                     +{formData.weights?.[weight.key]} pts
                   </span>
                 </div>
@@ -277,7 +277,7 @@ export const FraudWatchRules = () => {
               color: 'var(--text-secondary)'
             }}>
               <strong>Risk Level Classification Tiers:</strong>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', marginTop: '8px', textAlign: 'center' }}>
+              <div className="risk-tiers-grid">
                 <div style={{ color: 'var(--risk-low)' }}>Low &lt; {formData.riskThresholds?.low}</div>
                 <div style={{ color: 'var(--risk-medium)' }}>Med &lt; {formData.riskThresholds?.medium}</div>
                 <div style={{ color: 'var(--risk-high)' }}>High &lt; {formData.riskThresholds?.high}</div>

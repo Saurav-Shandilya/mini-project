@@ -10,11 +10,17 @@ import { StatementsAnalytics } from './components/statements/StatementsAnalytics
 
 export const App = () => {
   const [activeTab, setActiveTab] = useState('overview');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleTabChange = (tab) => {
+    setActiveTab(tab);
+    setIsMobileMenuOpen(false);
+  };
 
   const renderContent = () => {
     switch (activeTab) {
       case 'overview':
-        return <AccountOverview onNavigateToTransfer={() => setActiveTab('transfer')} />;
+        return <AccountOverview onNavigateToTransfer={() => handleTabChange('transfer')} />;
       case 'transfer':
         return <FundTransfer />;
       case 'fraud-watch':
@@ -22,7 +28,7 @@ export const App = () => {
       case 'statements':
         return <StatementsAnalytics />;
       default:
-        return <AccountOverview onNavigateToTransfer={() => setActiveTab('transfer')} />;
+        return <AccountOverview onNavigateToTransfer={() => handleTabChange('transfer')} />;
     }
   };
 
@@ -30,9 +36,14 @@ export const App = () => {
     <AccountProvider>
       <FraudEngineProvider>
         <div className="app-container">
-          <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+          <Sidebar
+            activeTab={activeTab}
+            setActiveTab={handleTabChange}
+            isOpen={isMobileMenuOpen}
+            onClose={() => setIsMobileMenuOpen(false)}
+          />
           <div className="main-content">
-            <Navbar />
+            <Navbar onToggleMenu={() => setIsMobileMenuOpen(prev => !prev)} />
             <main className="content-body">
               {renderContent()}
             </main>

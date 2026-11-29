@@ -42,33 +42,31 @@ export const AccountOverview = ({ onNavigateToTransfer }) => {
   });
 
   return (
-    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div className="animate-fade-in page-section">
       {/* Top Banner / Welcome */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
+      <div className="page-header-row">
         <div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+          <h1 className="page-title">
             Account Overview
           </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '4px' }}>
+          <p className="page-subtitle">
             Real-time fraud surveillance and balance management for <span style={{ color: 'var(--accent-secondary)' }}>{account?.accountHolder}</span>
           </p>
         </div>
         {onNavigateToTransfer && (
-          <Button onClick={onNavigateToTransfer}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <ArrowUpRight size={18} />
-              <span>Send Money</span>
-            </div>
-          </Button>
+          <div className="page-actions-full">
+            <Button onClick={onNavigateToTransfer} style={{ width: '100%' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                <ArrowUpRight size={18} />
+                <span>Send Money</span>
+              </div>
+            </Button>
+          </div>
         )}
       </div>
 
       {/* KPI Cards Grid */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-        gap: '20px'
-      }}>
+      <div className="kpi-grid-4">
         {/* Card 1: Balance */}
         <Card style={{ position: 'relative', overflow: 'hidden' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -166,27 +164,10 @@ export const AccountOverview = ({ onNavigateToTransfer }) => {
       {/* Transactions Section */}
       <Card title="Activity & Surveillance Feed" subtitle="Real-time transaction log with automated fraud scoring">
         {/* Controls: Search and Filters */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '16px',
-          marginBottom: '20px'
-        }}>
+        <div className="overview-controls">
           {/* Search Bar */}
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            background: 'var(--bg-tertiary)',
-            border: '1px solid var(--border-color)',
-            borderRadius: 'var(--radius-sm)',
-            padding: '8px 14px',
-            flex: '1',
-            maxWidth: '380px'
-          }}>
-            <Search size={16} color="var(--text-secondary)" />
+          <div className="overview-search">
+            <Search size={16} color="var(--text-secondary)" style={{ flexShrink: 0 }} />
             <input
               type="text"
               placeholder="Search by recipient, category, location, ID..."
@@ -197,13 +178,14 @@ export const AccountOverview = ({ onNavigateToTransfer }) => {
                 border: 'none',
                 outline: 'none',
                 width: '100%',
+                minWidth: 0,
                 fontSize: '0.875rem'
               }}
             />
           </div>
 
           {/* Filter Pills */}
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div className="filter-pills">
             {['ALL', 'Approved', 'Flagged', 'Under Review'].map((status) => (
               <button
                 key={status}
@@ -226,8 +208,8 @@ export const AccountOverview = ({ onNavigateToTransfer }) => {
           </div>
         </div>
 
-        {/* Transactions Table */}
-        <div style={{ overflowX: 'auto' }}>
+        {/* Desktop Transactions Table */}
+        <div className="desktop-table-view">
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.875rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
@@ -317,6 +299,68 @@ export const AccountOverview = ({ onNavigateToTransfer }) => {
             </tbody>
           </table>
         </div>
+
+        {/* Mobile Transactions Card List */}
+        <div className="mobile-card-list">
+          {filteredTransactions.length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '32px 16px', color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+              No transactions match your criteria.
+            </div>
+          ) : (
+            filteredTransactions.map((txn) => (
+              <div key={txn.id} className="mobile-txn-card">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.95rem', color: 'var(--text-primary)' }}>{txn.recipient}</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{txn.category} • {txn.location}</div>
+                  </div>
+                  <div style={{ fontWeight: 800, fontSize: '1rem', whiteSpace: 'nowrap' }}>
+                    {formatCurrency(txn.amount)}
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                  <span style={{ fontFamily: 'var(--font-mono)' }}>{txn.id}</span>
+                  <span>{formatDate(txn.timestamp)}</span>
+                </div>
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', paddingTop: '6px', borderTop: '1px solid var(--border-color)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <Badge level={txn.riskLevel} score={txn.riskScore} />
+                    <span style={{
+                      display: 'inline-block',
+                      padding: '4px 8px',
+                      borderRadius: 'var(--radius-sm)',
+                      fontSize: '0.72rem',
+                      fontWeight: 600,
+                      background: txn.status === 'Approved' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.15)',
+                      color: txn.status === 'Approved' ? 'var(--accent-success)' : 'var(--accent-danger)'
+                    }}>
+                      {txn.status}
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => setSelectedTxn(txn)}
+                    style={{
+                      background: 'var(--bg-tertiary)',
+                      border: '1px solid var(--border-color)',
+                      color: 'var(--text-primary)',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '6px 12px',
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px'
+                    }}
+                  >
+                    <Eye size={14} />
+                    <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>Inspect</span>
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
       </Card>
 
       {/* Transaction Details & Audit Modal */}
@@ -331,6 +375,8 @@ export const AccountOverview = ({ onNavigateToTransfer }) => {
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '10px',
               padding: '14px',
               borderRadius: 'var(--radius-sm)',
               background: 'var(--bg-tertiary)',
@@ -343,7 +389,7 @@ export const AccountOverview = ({ onNavigateToTransfer }) => {
               <Badge level={selectedTxn.riskLevel} score={selectedTxn.riskScore} />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', fontSize: '0.85rem' }}>
+            <div className="modal-grid-2">
               <div>
                 <span style={{ color: 'var(--text-secondary)', display: 'block' }}>Recipient</span>
                 <strong>{selectedTxn.recipient}</strong>

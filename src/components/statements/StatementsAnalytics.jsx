@@ -71,18 +71,18 @@ export const StatementsAnalytics = () => {
   };
 
   return (
-    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div className="animate-fade-in page-section">
       <div>
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
+        <h1 className="page-title">
           Statements & Risk Analytics
         </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '4px' }}>
+        <p className="page-subtitle">
           Visual telemetry, category spending patterns, and risk exposure breakdown.
         </p>
       </div>
 
       {/* Financial Exposure KPI row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+      <div className="kpi-grid-3">
         <Card>
           <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
             Total Transaction Throughput
@@ -121,17 +121,17 @@ export const StatementsAnalytics = () => {
       </div>
 
       {/* Charts Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '24px' }}>
+      <div className="charts-grid">
         {/* Risk Distribution Doughnut */}
         <Card title="Risk Classification Distribution" subtitle="Transaction density grouped by threat level">
-          <div style={{ height: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="chart-container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Doughnut data={riskData} options={chartOptions} />
           </div>
         </Card>
 
         {/* Category Spending Bar Chart */}
         <Card title="Spending by Category" subtitle="Capital allocation across merchant segments">
-          <div style={{ height: '300px' }}>
+          <div className="chart-container">
             <Bar data={spendingData} options={barOptions} />
           </div>
         </Card>
@@ -139,7 +139,7 @@ export const StatementsAnalytics = () => {
 
       {/* Flagged Audit Table */}
       <Card title="High-Risk Incident Log" subtitle="Comprehensive record of all transactions triggering rules">
-        <div style={{ overflowX: 'auto' }}>
+        <div className="desktop-table-view">
           <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.85rem' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-secondary)' }}>
@@ -184,6 +184,46 @@ export const StatementsAnalytics = () => {
               )}
             </tbody>
           </table>
+        </div>
+
+        {/* Mobile Incident Card List */}
+        <div className="mobile-card-list">
+          {transactions.filter(t => t.status === 'Flagged' || t.riskLevel === 'High' || t.riskLevel === 'Critical').length === 0 ? (
+            <div style={{ textAlign: 'center', padding: '28px 16px', color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+              No flagged security incidents recorded.
+            </div>
+          ) : (
+            transactions
+              .filter(t => t.status === 'Flagged' || t.riskLevel === 'High' || t.riskLevel === 'Critical')
+              .map(txn => (
+                <div key={txn.id} className="mobile-txn-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>{txn.recipient}</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>
+                        {txn.id}
+                      </div>
+                    </div>
+                    <div style={{ fontWeight: 800, fontSize: '1rem', whiteSpace: 'nowrap' }}>
+                      {formatCurrency(txn.amount)}
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                    <Badge level={txn.riskLevel} score={txn.riskScore} />
+                    <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{formatDate(txn.timestamp)}</span>
+                  </div>
+                  {txn.ruleViolations?.length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', paddingTop: '6px', borderTop: '1px solid var(--border-color)' }}>
+                      {txn.ruleViolations.map((v, i) => (
+                        <span key={i} style={{ color: 'var(--accent-danger)', fontSize: '0.75rem' }}>
+                          • {v}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))
+          )}
         </div>
       </Card>
     </div>

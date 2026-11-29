@@ -1,44 +1,36 @@
 import React from 'react';
 import { useAccount } from '../../context/AccountContext';
-import { ShieldCheck, User } from 'lucide-react';
+import { ShieldCheck, User, Menu } from 'lucide-react';
 
-export const Navbar = () => {
+export const Navbar = ({ onToggleMenu }) => {
   const { account } = useAccount();
 
   return (
-    <header style={{
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      width: '100%',
-      boxSizing: 'border-box',
-      padding: '16px 24px',
-      borderBottom: '1px solid var(--border-color)',
-      background: 'rgba(17, 24, 39, 0.8)',
-      backdropFilter: 'blur(12px)'
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <ShieldCheck color="var(--accent-primary)" size={28} />
-        <span style={{ fontWeight: 800, fontSize: '1.2rem', letterSpacing: '-0.02em' }}>
+    <header className="app-navbar">
+      <div className="navbar-brand">
+        {onToggleMenu && (
+          <button
+            type="button"
+            className="navbar-menu-btn"
+            onClick={onToggleMenu}
+            aria-label="Toggle navigation menu"
+          >
+            <Menu size={20} />
+          </button>
+        )}
+        <ShieldCheck color="var(--accent-primary)" size={26} style={{ flexShrink: 0 }} />
+        <span className="navbar-title">
           FraudWatch <span style={{ color: 'var(--accent-secondary)', fontWeight: 400 }}>Banking</span>
         </span>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <div style={{ textAlign: 'right' }}>
-          <div style={{ fontSize: '0.875rem', fontWeight: 600 }}>{account?.accountHolder}</div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{account?.accountNo}</div>
+      <div className="navbar-user">
+        <div className="navbar-user-info">
+          <div className="navbar-user-name">{account?.accountHolder}</div>
+          <div className="navbar-user-account">{account?.accountNo}</div>
         </div>
-        <div style={{
-          width: '40px',
-          height: '40px',
-          borderRadius: '50%',
-          background: 'var(--accent-primary)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center'
-        }}>
-          <User size={20} color="#fff" />
+        <div className="navbar-avatar">
+          <User size={18} color="#fff" />
         </div>
       </div>
     </header>

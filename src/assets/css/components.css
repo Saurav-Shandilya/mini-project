@@ -9,6 +9,23 @@
   padding: 20px;
   box-shadow: var(--shadow-md);
   transition: transform var(--transition-fast), border-color var(--transition-fast);
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .glass-card {
+    padding: 16px;
+  }
+}
+
+.mobile-txn-card {
+  background: rgba(31, 41, 55, 0.55);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .glass-card:hover {

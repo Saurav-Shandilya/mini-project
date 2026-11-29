@@ -97,10 +97,10 @@ export const FundTransfer = () => {
   };
 
   return (
-    <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div className="animate-fade-in page-section">
       <div>
-        <h1 style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '-0.02em' }}>Fund Transfer</h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '4px' }}>
+        <h1 className="page-title">Fund Transfer</h1>
+        <p className="page-subtitle">
           Execute safe domestic and international wire transfers with automated heuristic fraud inspection.
         </p>
       </div>
@@ -136,7 +136,7 @@ export const FundTransfer = () => {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+      <div className="two-col-grid">
         {/* Left Column: Transfer Form */}
         <Card title="Initiate Payment" subtitle="Enter transfer parameters below">
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
@@ -145,6 +145,8 @@ export const FundTransfer = () => {
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '6px',
               padding: '10px 14px',
               borderRadius: 'var(--radius-sm)',
               background: 'var(--bg-tertiary)',
@@ -307,6 +309,8 @@ export const FundTransfer = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '12px',
                 padding: '16px',
                 borderRadius: 'var(--radius-sm)',
                 background: 'var(--bg-tertiary)',
@@ -451,7 +455,7 @@ export const FundTransfer = () => {
               ))}
             </ul>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '12px' }}>
+            <div className="page-actions-full" style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '10px', marginTop: '12px' }}>
               <Button variant="secondary" onClick={() => setShowConfirmModal(false)}>
                 Cancel Transaction
               </Button>
